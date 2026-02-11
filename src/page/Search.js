@@ -31,7 +31,7 @@ function Search() {
   });
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [limit] = useState(12);
+  const [limit] = useState(10);
 
   // Sync searchQuery with URL param `q`
   useEffect(() => {
@@ -146,15 +146,11 @@ function Search() {
   useEffect(() => {
     // Add a small delay to avoid too many API calls while typing
     const timeoutId = setTimeout(() => {
-      if (currentPage === 1) {
-        handleSearch();
-      } else {
-        setCurrentPage(1);
-      }
+      setCurrentPage(1);
     }, 500);
 
     return () => clearTimeout(timeoutId);
-  }, [filters, searchQuery, currentPage, handleSearch]);
+  }, [filters, searchQuery]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
